@@ -1,0 +1,119 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="wishlist-container">
+
+    <!-- Wishlist Header -->
+    <div class="wishlist-heading">
+        <h1>❤️ My Wishlist</h1>
+        <p>Your favourite books, all in one place.</p>
+    </div>
+
+    <!-- Wishlist Books -->
+    <div class="wishlist-grid">
+
+        {% for item in items %}
+
+        <div class="wishlist-card">
+
+            <!-- Book Image -->
+            {% if item.book.image %}
+                <img
+                    src="{{ item.book.image }}"
+                    alt="{{ item.book.title }}"
+                >
+            {% else %}
+                <div class="no-image">
+                    📚 No Image Available
+                </div>
+            {% endif %}
+
+            <!-- Book Information -->
+            <h2>{{ item.book.title }}</h2>
+
+            <p>
+                <strong>Author:</strong>
+                {{ item.book.author }}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                {{ item.book.category }}
+            </p>
+
+            <p class="book-description">
+                {{ item.book.description }}
+            </p>
+
+            <p class="available-copies">
+                <strong>Available Copies:</strong>
+                {{ item.book.available_copies }}
+            </p>
+
+            <!-- Remove Button -->
+            <form
+                method="POST"
+                action="{% url 'remove_wishlist' item.book.id %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="wishlist-remove-btn"
+                >
+                    🗑 Remove from Wishlist
+                </button>
+            </form>
+
+            <!-- Borrow Button -->
+            {% if item.book.available_copies > 0 %}
+
+                <form
+                    method="POST"
+                    action="{% url 'borrow' item.book.id %}"
+                >
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="wishlist-borrow-btn"
+                    >
+                        📚 Borrow Book
+                    </button>
+                </form>
+
+            {% else %}
+
+                <p class="unavailable">
+                    Currently Unavailable
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <!-- Empty Wishlist -->
+        <div class="wishlist-empty">
+            <h2>❤️ Your Wishlist is Empty!</h2>
+
+            <p>
+                You haven't saved any books yet.
+                Explore our library and add your favourites.
+            </p>
+
+            <a href="{% url 'home' %}">
+                Explore Books
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to BorrowBox 📚</h1>
+    <p>Discover, borrow and enjoy your favourite books.</p>
+</section>
+
+<section class="container">
+
+    <h2>Explore Our Books</h2>
+
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'home' %}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by title, author or category..."
+            value="{{ request.GET.q }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Book List -->
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            {% if book.image %}
+                <img
+                    src="{{ book.image }}"
+                    alt="{{ book.title }}"
+                    class="book-image"
+                >
+            {% else %}
+                <div class="no-image">📚 No Image Available</div>
+            {% endif %}
+
+            <h3>{{ book.title }}</h3>
+
+            <p><strong>Author:</strong> {{ book.author }}</p>
+
+            <p><strong>Category:</strong> {{ book.category }}</p>
+
+            <p>{{ book.description }}</p>
+
+            <p>
+                <strong>Available Copies:</strong>
+                {{ book.available_copies }}
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <!-- Borrow Button -->
+                {% if book.available_copies > 0 %}
+                    <form method="POST"
+                          action="{% url 'borrow' book.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="borrow-button">
+                            Borrow Book
+                        </button>
+                    </form>
+                {% else %}
+                    <p class="unavailable">Currently Unavailable</p>
+                {% endif %}
+
+                <!-- Add to Wishlist Button -->
+                <form method="POST"
+                      action="{% url 'add_wishlist' book.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="wishlist-button">
+                        ❤️ Add to Wishlist
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="login-button">
+                    Login to Borrow or Add Wishlist
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+            <div class="empty-books">
+                <h3>No books found!</h3>
+                <p>Try searching with another title or author.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

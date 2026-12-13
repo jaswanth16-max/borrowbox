@@ -1,0 +1,22 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+    <h2>Create Account</h2>
+    <p>Join BorrowBox today!</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+{% endblock %}

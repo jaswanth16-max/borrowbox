@@ -1,0 +1,46 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<section class="book-section">
+
+    <h2>Welcome, {{ user.username }}! 👋</h2>
+    <p>Your BorrowBox Dashboard</p>
+
+    <div class="dashboard-grid">
+
+        <div class="stat-card">
+            <h3>{{ total_borrowed }}</h3>
+            <p>Total Borrowed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ currently_borrowed }}</h3>
+            <p>Currently Borrowed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ returned_books }}</h3>
+            <p>Returned Books</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ overdue_books|length }}</h3>
+            <p>Overdue Books</p>
+        </div>
+
+    </div>
+
+    <h2>Overdue Books</h2>
+
+    {% for record in overdue_books %}
+        <p>{{ record.book.title }} - Due:
+            {{ record.due_date|date:"d M Y" }}</p>
+    {% empty %}
+        <p>No overdue books. Great job!</p>
+    {% endfor %}
+
+</section>
+
+{% endblock %}

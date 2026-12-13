@@ -1,0 +1,49 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<section class="book-section">
+    <h2>My Borrowed Books</h2>
+
+    <div class="book-container">
+
+        {% for record in records %}
+
+        <div class="book-card">
+
+            {% if record.book.image %}
+                <img src="{{ record.book.image }}"
+                     alt="{{ record.book.title }}">
+            {% else %}
+                <div class="book-placeholder">📖</div>
+            {% endif %}
+
+            <div class="book-info">
+                <h3>{{ record.book.title }}</h3>
+                <p>Author: {{ record.book.author }}</p>
+
+                <p>Borrowed: {{ record.borrowed_at|date:"d M Y" }}</p>
+
+                {% if record.is_returned %}
+                    <p class="returned">Returned</p>
+                {% else %}
+                    <p class="availability">Currently Borrowed</p>
+
+                    <form method="POST"
+                          action="{% url 'return' record.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Return Book</button>
+                    </form>
+                {% endif %}
+            </div>
+
+        </div>
+
+        {% empty %}
+            <p>You haven't borrowed any books yet.</p>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

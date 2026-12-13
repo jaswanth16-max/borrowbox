@@ -1,0 +1,122 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BorrowBox - Online Library</title>
+
+    <link rel="stylesheet"
+          href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            📚 BorrowBox
+        </a>
+
+        <div class="nav-links">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'home' %}">Home</a>
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'borrowed' %}">
+                    My Books
+                </a>
+
+                <a href="{% url 'wishlist' %}">
+                    ❤️ Wishlist
+                </a>
+
+                <form method="POST"
+                      action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="nav-button">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'home' %}">Home</a>
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="signup">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Messages -->
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <p class="message {{ message.tags }}">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Main Content -->
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>📚 BorrowBox</h3>
+
+        <p>
+            Your Digital Library – Read More, Learn More.
+        </p>
+
+        <p>
+            © 2026 BorrowBox. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="{% static 'books/script.js' %}"></script>
+
+</body>
+
+</html>
